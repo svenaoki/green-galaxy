@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://svenschilke.com",
+  site: "https://svenaoki.github.io",
+  base: "/green-galaxy",
   integrations: [sitemap()],
 });

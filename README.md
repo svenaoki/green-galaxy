@@ -62,4 +62,13 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro check`              |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-The site is deployed to GitHub Pages at [svenschilke.com](https://svenschilke.com) (see `public/CNAME` and `astro.config.mjs`).
+The site is deployed to GitHub Pages at <https://svenaoki.github.io/green-galaxy/>. This is why `base: "/green-galaxy"` is set in `astro.config.mjs` — GitHub Pages project sites are served from a subpath, and the terminal's JS/CSS assets need that prefix to load.
+
+To serve the site at the root of a custom domain like `svenschilke.com` instead:
+
+1. Configure the custom domain in the repository's GitHub Pages settings and point the domain's DNS at GitHub Pages.
+2. Add `public/CNAME` containing the domain.
+3. Remove `base` from `astro.config.mjs` and set `site` to `https://svenschilke.com`.
+4. Update `site.url` and `ogImage` in `src/data/site.ts`.
+
+The prompt and boot banner can keep saying `svenschilke.com` even while the site is served from the github.io URL.
