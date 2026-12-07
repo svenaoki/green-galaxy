@@ -62,13 +62,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro check`              |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-The site is deployed to GitHub Pages at <https://svenaoki.github.io/green-galaxy/>. This is why `base: "/green-galaxy"` is set in `astro.config.mjs` — GitHub Pages project sites are served from a subpath, and the terminal's JS/CSS assets need that prefix to load.
+## Deployment
 
-To serve the site at the root of a custom domain like `svenschilke.com` instead:
+The site is deployed with GitHub Actions (`withastro/action`) to GitHub Pages at <https://svenschilke.com>.
 
-1. Configure the custom domain in the repository's GitHub Pages settings and point the domain's DNS at GitHub Pages.
-2. Add `public/CNAME` containing the domain.
-3. Remove `base` from `astro.config.mjs` and set `site` to `https://svenschilke.com`.
-4. Update `site.url` and `ogImage` in `src/data/site.ts`.
+This repo uses a custom GitHub Actions workflow, so GitHub Pages ignores any `CNAME` file. The custom domain is configured in the repository under Settings → Pages, and DNS points the apex domain at GitHub Pages (`A` records `185.199.108.153`–`185.199.111.153`, `www` CNAME → `svenaoki.github.io`).
 
-The prompt and boot banner can keep saying `svenschilke.com` even while the site is served from the github.io URL.
+Because the site is served from the domain root, `astro.config.mjs` sets `site: "https://svenschilke.com"` and has no `base`. Keep `site.url` and `ogImage` in `src/data/site.ts` in sync with this.
+
+If you ever need to deploy to the github.io project URL again instead, set `base: "/green-galaxy"` and `site: "https://svenaoki.github.io"` in `astro.config.mjs`, then update `site.url` and `ogImage` in `src/data/site.ts` accordingly.
