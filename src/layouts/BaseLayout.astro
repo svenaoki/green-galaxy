@@ -1,11 +1,5 @@
 ---
-import "../styles/reset.css";
-import "../styles/tokens.css";
-import "../styles/base.css";
-import "../styles/layout.css";
-import "../styles/prose.css";
-import Header from "../components/site/Header.astro";
-import Footer from "../components/site/Footer.astro";
+import "../styles/terminal.css";
 import SEO from "../components/site/SEO.astro";
 
 export interface Props {
@@ -17,15 +11,18 @@ export interface Props {
 }
 
 const { title, description, canonical, ogImage, noIndex = false } = Astro.props;
-const currentPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const faviconHref = `${base}/favicon.svg`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070503" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <SEO
       title={title}
       description={description}
@@ -33,15 +30,8 @@ const currentPath = Astro.url.pathname;
       ogImage={ogImage}
       noIndex={noIndex}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <Header currentPath={currentPath} />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <slot />
   </body>
 </html>

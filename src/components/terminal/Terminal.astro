@@ -1,0 +1,65 @@
+---
+import { site } from "../../data/site";
+import { socialLinks } from "../../data/social-links";
+
+const linkedIn = socialLinks.find((link) => link.platform === "linkedin");
+---
+
+<main class="terminal" id="terminal">
+  <h1 class="sr-only">{site.name} — {site.title} — interactive terminal</h1>
+  <div class="terminal__scroll" id="terminal-scroll">
+    <div class="terminal__inner">
+      <div
+        class="terminal__log"
+        id="terminal-log"
+        role="log"
+        aria-live="off"
+        aria-label="Terminal output"
+      ></div>
+
+      <form class="terminal__form" id="terminal-form" autocomplete="off">
+        <label class="sr-only" for="terminal-input">Terminal command</label>
+        <span class="terminal__prompt" id="terminal-prompt" aria-hidden="true">guest@svenschilke.com:~$</span>
+        <input
+          class="terminal__input"
+          id="terminal-input"
+          type="text"
+          name="command"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          aria-describedby="terminal-hint"
+          disabled
+        />
+        <button class="sr-only" type="submit">Run command</button>
+      </form>
+
+      <p class="terminal__hint" id="terminal-hint">
+        <kbd>help</kbd> lists commands · <kbd>Tab</kbd> completes · <kbd>↑</kbd>/<kbd>↓</kbd>
+        history · <kbd>Ctrl</kbd>+<kbd>L</kbd> clears
+      </p>
+
+      <noscript>
+        <div class="terminal__noscript">
+          <p><strong>{site.name}</strong> — {site.title} · {site.location}</p>
+          <p>
+            This terminal needs JavaScript. In the meantime:
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {linkedIn && (
+              <>
+                {" · "}
+                <a href={linkedIn.url} target="_blank" rel="noopener noreferrer">{linkedIn.label}</a>
+              </>
+            )}
+          </p>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</main>
+
+<script>
+  import "../../scripts/terminal";
+</script>

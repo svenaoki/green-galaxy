@@ -1,0 +1,39 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Sven Schilke" [ref=e4] [cursor=pointer]:
+        - /url: /green-galaxy
+      - navigation "Main" [ref=e5]:
+        - list [ref=e6]:
+          - listitem [ref=e7]:
+            - link "Home" [ref=e8] [cursor=pointer]:
+              - /url: /green-galaxy
+          - listitem [ref=e9]:
+            - link "About" [ref=e10] [cursor=pointer]:
+              - /url: /green-galaxy/about
+          - listitem [ref=e11]:
+            - link "Resume" [ref=e12] [cursor=pointer]:
+              - /url: /green-galaxy/resume
+          - listitem [ref=e13]:
+            - link "Contact" [ref=e14] [cursor=pointer]:
+              - /url: /green-galaxy/contact
+  - main [ref=e15]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - heading "About" [level=1] [ref=e19]
+        - paragraph [ref=e20]: A bit about me, what I do, and what I care about.
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: I’m a data science architect — which is a fancy way of saying I help turn complex analytical ideas into systems that actually work in the real world. My background is in scientific computing, applied geophysics, and machine learning.
+        - paragraph [ref=e24]: Over the years I’ve moved between research, consulting, and industry roles — from seismic signal processing in Paris to deep learning and AI architecture in Zürich. I enjoy connecting strong technical foundations with practical outcomes.
+        - paragraph [ref=e25]: I care about building things that are sound under the hood and actually useful in practice. And I try to keep the jargon in check along the way.
+        - heading "Outside of work" [level=2] [ref=e26]
+        - paragraph [ref=e27]: When I’m not wrangling ML pipelines, you’ll find me outside — ideally somewhere mountains meet water. Ski touring in winter, trailrunning in the warmer months, and swimming in lakes whenever I can. I used to surf too, back when life had more free time and my wetsuit still fit.
+        - paragraph [ref=e28]: I also run a small army of Raspberry Pis out of sheer stubbornness — because who needs an NVIDIA GPU when you have a dozen credit-card-sized computers stacked in a corner? My homelab is more “enthusiastic” than “elegant,” but it keeps me happy.
+        - paragraph [ref=e29]: "Most importantly: my family. Everything else orbits around them."
+  - contentinfo [ref=e30]:
+    - generic [ref=e32]:
+      - paragraph [ref=e33]: © 2026 Sven Schilke.
+      - list [ref=e34]:
+        - listitem [ref=e35]:
+          - link "LinkedIn" [ref=e36] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/sven-schilke-phd/

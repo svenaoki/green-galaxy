@@ -1,6 +1,7 @@
 export interface ExperienceEntry {
   company: string;
   role: string;
+  slug: string;
   location?: string;
   startDate: string;
   endDate: string;
@@ -39,6 +40,7 @@ export const resume: ResumeData = {
     {
       company: "Viseca",
       role: "Data Science (AI & ML) Architect",
+      slug: "viseca",
       location: "Zürich, Switzerland",
       startDate: "2023-10",
       endDate: "Present",
@@ -53,6 +55,7 @@ export const resume: ResumeData = {
     {
       company: "ABB",
       role: "Advanced Analytics Consultant",
+      slug: "abb",
       location: "Zürich, Switzerland",
       startDate: "2020-06",
       endDate: "2023-08",
@@ -67,6 +70,7 @@ export const resume: ResumeData = {
     {
       company: "Kantar",
       role: "Lead Data Scientist",
+      slug: "kantar",
       location: "London, United Kingdom",
       startDate: "2018-06",
       endDate: "2020-04",
@@ -81,6 +85,7 @@ export const resume: ResumeData = {
     {
       company: "Deltares",
       role: "Research Scientist",
+      slug: "deltares",
       location: "Utrecht, Netherlands",
       startDate: "2017-07",
       endDate: "2018-06",
@@ -94,6 +99,7 @@ export const resume: ResumeData = {
     {
       company: "Schlumberger",
       role: "PhD Researcher",
+      slug: "schlumberger-phd",
       location: "Paris, France; Southampton & Cambridge, United Kingdom",
       startDate: "2013-10",
       endDate: "2017-06",
@@ -107,6 +113,7 @@ export const resume: ResumeData = {
     {
       company: "Schlumberger",
       role: "MSc Researcher",
+      slug: "schlumberger-msc",
       location: "Cambridge, United Kingdom",
       startDate: "2013-03",
       endDate: "2013-08",

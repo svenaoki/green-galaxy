@@ -1,14 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/home/Hero.astro";
-import Summary from "../components/home/Summary.astro";
-import ExperienceHighlights from "../components/home/ExperienceHighlights.astro";
-import ContactCTA from "../components/home/ContactCTA.astro";
+import Terminal from "../components/terminal/Terminal.astro";
 ---
 
-<BaseLayout canonical={Astro.url.pathname}>
-  <Hero />
-  <Summary />
-  <ExperienceHighlights />
-  <ContactCTA />
+<BaseLayout
+  title="Data Science Architect, PhD"
+  description="Interactive terminal-style CV of Sven Schilke — Data Science Architect in Zürich specializing in AI architecture, deep learning, scientific computing, and production machine learning systems."
+  canonical={Astro.url.pathname}
+>
+  <Terminal />
 </BaseLayout>
