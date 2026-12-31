@@ -1,12 +1,67 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Terminal from "../components/terminal/Terminal.astro";
+import VectorField from "../components/site/VectorField.astro";
+import { resume } from "../data/resume.data";
+
+const projects = resume.experience;
 ---
 
 <BaseLayout
   title="Data Science Architect, PhD"
-  description="Interactive terminal-style CV of Sven Schilke — Data Science Architect in Zürich specializing in AI architecture, deep learning, scientific computing, and production machine learning systems."
+  description="Sven Schilke is a Data Science Architect in Zürich with 10+ years of experience designing AI and machine learning systems across financial services, industrial analytics, market research, and scientific computing."
   canonical={Astro.url.pathname}
 >
-  <Terminal />
+  <section class="hero frame">
+    <div class="hero__text">
+      <h1 class="enter">
+        <span class="title-line">Hello, I’m Sven.</span>
+        <span class="title-line">I design &amp; build.</span>
+      </h1>
+      <div class="hero__intro enter">
+        <p>I have 10+ years’ experience at Viseca, ABB, Kantar, Deltares, and Schlumberger.</p>
+        <p>
+          I value <strong>clarity</strong>, <strong>practical impact</strong>, and <strong>integrity</strong> above all
+          else. These ideals guide how I approach problem solving and collaboration.
+        </p>
+      </div>
+    </div>
+    <VectorField class="hero__field" />
+  </section>
+
+  <section id="work" class="work frame rule-top" aria-label="Selected work">
+    {
+      projects.map((project, i) => (
+        <article class="project">
+          <a href={`/projects/${project.slug}`} class="project__text enter">
+            <div class="project__grid">
+              <h2 class="project__title">
+                <span class="title-line">{project.titleLines[0]}</span>
+                <span class="title-line">{project.titleLines[1]}</span>
+              </h2>
+              <span class="project__num">{String(i + 1).padStart(2, "0")}</span>
+              <div class="project__desc">
+                <p>{project.cardSummary}</p>
+              </div>
+            </div>
+          </a>
+          <a
+            href={`/projects/${project.slug}`}
+            class="project__media enter"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <img
+              class="device"
+              src={project.image}
+              alt={project.imageAlt}
+              width="376"
+              height="814"
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </a>
+        </article>
+      ))
+    }
+  </section>
 </BaseLayout>

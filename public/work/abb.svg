@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 814" fill="none">
+  <defs>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#222" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="376" height="814" fill="#f4f1ea"/>
+  <rect width="376" height="814" fill="url(#dots)"/>
+  <g font-family="'Courier New', ui-monospace, monospace" font-size="11" letter-spacing="1.4" fill="#222" fill-opacity="0.65">
+    <text x="30" y="48">02 — ABB</text>
+    <text x="346" y="48" text-anchor="end">ADVANCED ANALYTICS</text>
+  </g>
+  <path d="M30 62H346" stroke="#222" stroke-width="1.2" opacity="0.35"/>
+  <circle cx="188" cy="246" r="116" stroke="#c4602f" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="188" cy="246" r="102" fill="#fbf9f4" fill-opacity="0.5" stroke="#222" stroke-width="3"/>
+  <circle cx="188" cy="246" r="86" stroke="#222" stroke-width="1.6" stroke-dasharray="3 7" opacity="0.3"/>
+  <g stroke="#222" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.85"><path d="M188 224C204 212 224 214 236 230" transform="rotate(0 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(45 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(90 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(135 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(180 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(225 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(270 188 246)"/><path d="M188 224C204 212 224 214 236 230" transform="rotate(315 188 246)"/></g>
+  <circle cx="188" cy="246" r="26" fill="#c4602f" fill-opacity="0.28" stroke="#222" stroke-width="2.6"/>
+  <circle cx="188" cy="246" r="8" fill="#222"/>
+  <g fill="#fbf9f4" stroke="#222" stroke-width="2">
+    <circle cx="188" cy="144" r="4.5"/><circle cx="290" cy="246" r="4.5"/>
+    <circle cx="188" cy="348" r="4.5"/><circle cx="86" cy="246" r="4.5"/>
+  </g>
+  <g stroke="#222" stroke-width="1.4" opacity="0.16">
+    <line x1="40" y1="380" x2="336" y2="380"/>
+    <line x1="40" y1="412" x2="336" y2="412"/>
+  </g>
+  <path d="M44 426C96 414 126 390 176 378 216 368 236 342 260 322L326 282V330L264 356C236 378 212 398 176 406 128 416 96 436 44 444Z" fill="#c4602f" fill-opacity="0.13"/>
+  <path d="M44 426C96 414 126 390 176 378 216 368 236 342 260 322" stroke="#c4602f" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M260 322 292 303 326 282" stroke="#c4602f" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <g stroke="#222" stroke-width="2.4">
+    <circle cx="44" cy="426" r="5" fill="#fbf9f4"/>
+    <circle cx="112" cy="404" r="5" fill="#fbf9f4"/>
+    <circle cx="176" cy="378" r="5" fill="#fbf9f4"/>
+    <circle cx="260" cy="322" r="5" fill="#fbf9f4"/>
+  </g>
+  <g stroke="#c4602f" stroke-width="2.4">
+    <circle cx="292" cy="303" r="5" fill="#fbf9f4"/>
+    <circle cx="326" cy="282" r="5" fill="#fbf9f4"/>
+  </g>
+  <line x1="260" y1="288" x2="260" y2="452" stroke="#222" stroke-width="1.4" stroke-dasharray="3 6" opacity="0.35"/>
+  <line x1="40" y1="452" x2="336" y2="452" stroke="#222" stroke-width="1.8" opacity="0.4"/>
+  <g stroke="#222" stroke-width="1.6" opacity="0.4">
+    <path d="M40 452v6M114 452v6M188 452v6M262 452v6M336 452v6"/>
+  </g>
+  <g stroke="#222" stroke-width="1.4" opacity="0.35"><line x1="104" y1="506" x2="188" y2="488"/><line x1="104" y1="506" x2="188" y2="524"/><line x1="104" y1="506" x2="188" y2="560"/><line x1="104" y1="506" x2="188" y2="596"/><line x1="104" y1="544" x2="188" y2="488"/><line x1="104" y1="544" x2="188" y2="524"/><line x1="104" y1="544" x2="188" y2="560"/><line x1="104" y1="544" x2="188" y2="596"/><line x1="104" y1="582" x2="188" y2="488"/><line x1="104" y1="582" x2="188" y2="524"/><line x1="104" y1="582" x2="188" y2="560"/><line x1="104" y1="582" x2="188" y2="596"/><line x1="188" y1="488" x2="272" y2="524"/><line x1="188" y1="488" x2="272" y2="560"/><line x1="188" y1="524" x2="272" y2="524"/><line x1="188" y1="524" x2="272" y2="560"/><line x1="188" y1="560" x2="272" y2="524"/><line x1="188" y1="560" x2="272" y2="560"/><line x1="188" y1="596" x2="272" y2="524"/><line x1="188" y1="596" x2="272" y2="560"/></g>
+  <circle cx="104" cy="506" r="8.5" fill="#fbf9f4" stroke="#222" stroke-width="2.4"/><circle cx="104" cy="544" r="8.5" fill="#fbf9f4" stroke="#222" stroke-width="2.4"/><circle cx="104" cy="582" r="8.5" fill="#fbf9f4" stroke="#222" stroke-width="2.4"/><circle cx="272" cy="524" r="8.5" fill="#fbf9f4" stroke="#222" stroke-width="2.4"/><circle cx="272" cy="560" r="8.5" fill="#fbf9f4" stroke="#222" stroke-width="2.4"/><circle cx="188" cy="488" r="8.5" fill="#c4602f" fill-opacity="0.35" stroke="#222" stroke-width="2.4"/><circle cx="188" cy="524" r="8.5" fill="#c4602f" fill-opacity="0.35" stroke="#222" stroke-width="2.4"/><circle cx="188" cy="560" r="8.5" fill="#c4602f" fill-opacity="0.35" stroke="#222" stroke-width="2.4"/><circle cx="188" cy="596" r="8.5" fill="#c4602f" fill-opacity="0.35" stroke="#222" stroke-width="2.4"/>
+  <g stroke="#222" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <path d="M48 106h12M54 100v12"/>
+    <path d="M316 610h10M321 605v10"/>
+  </g>
+  <text x="30" y="648" font-family="'Courier New', ui-monospace, monospace" font-size="10" letter-spacing="1.2" fill="#222" fill-opacity="0.5">ADVANCED ANALYTICS CONSULTANT · ZÜRICH</text>
+  <text x="346" y="764" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="118" fill="#c4602f" fill-opacity="0.16">02</text>
+</svg>

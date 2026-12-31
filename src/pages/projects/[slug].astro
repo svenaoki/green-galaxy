@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Sampler from "../../components/site/Sampler.astro";
+import { resume, getAdjacentProjects, type ExperienceEntry } from "../../data/resume.data";
+
+export function getStaticPaths() {
+  return resume.experience.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: ExperienceEntry;
+}
+
+const { entry } = Astro.props;
+const others = getAdjacentProjects(entry.slug);
+---
+
+<BaseLayout title={`${entry.company} — ${entry.role}`} description={entry.cardSummary} canonical={Astro.url.pathname}>
+  <article class="case">
+    <header class="case__hero frame">
+      <div class="case__intro enter">
+        <h1>
+          <span class="title-line">{entry.titleLines[0]}</span>
+          <span class="title-line">{entry.titleLines[1]}</span>
+        </h1>
+        <p>{entry.cardSummary}</p>
+      </div>
+      <div class="case__media enter">
+        <img
+          class="case__dots"
+          src="/brand/hero-dots.svg"
+          alt=""
+          width="352"
+          height="702"
+          aria-hidden="true"
+        />
+        <img
+          class="case__cover device"
+          src={entry.image}
+          alt={entry.imageAlt}
+          width="376"
+          height="814"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </header>
+
+    <section class="facts frame enter" aria-label="Project summary">
+      <div class="facts__inner">
+        <div class="facts__grid">
+          <div class="facts__challenge">
+            <p class="fact-label">Challenge</p>
+            <p class="fact-value">{entry.challenge}</p>
+          </div>
+          <div>
+            <div class="facts__role">
+              <p class="fact-label">Role</p>
+              <p class="fact-value">{entry.role}</p>
+            </div>
+            <div class="facts__mini">
+              <div>
+                <p class="fact-label">Period</p>
+                <p class="fact-value">{entry.period}</p>
+              </div>
+              <div>
+                <p class="fact-label">Location</p>
+                <p class="fact-value">{entry.location}</p>
+              </div>
+              <div>
+                <p class="fact-label">Focus</p>
+                <p class="fact-value">{entry.focus}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="case__body frame">
+      <div class="cs-text prose cs-text--chapter enter">
+        <h2>Context</h2>
+        {entry.overview.map((paragraph) => <p>{paragraph}</p>)}
+        <blockquote>{entry.quote}</blockquote>
+      </div>
+
+      <div class="cs-text prose cs-text--chapter enter">
+        <h2>What I did</h2>
+        {
+          entry.contributions.map((contribution) => (
+            <>
+              <h3>{contribution.title}</h3>
+              <ul>
+                {contribution.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </>
+          ))
+        }
+      </div>
+
+      <div class="cs-text prose cs-text--chapter enter">
+        <h2>Outcome</h2>
+        {entry.outcome.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="case__end frame">
+      <hr class="case__rule" />
+      <Sampler items={others} />
+    </div>
+  </article>
+</BaseLayout>

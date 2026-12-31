@@ -1,0 +1,51 @@
+---
+import type { ExperienceEntry } from "../../data/resume.data";
+
+export interface Props {
+  items: ExperienceEntry[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="sampler" data-sampler aria-label="More projects">
+  <div class="sampler__viewport">
+    <ul class="sampler__track" data-track>
+      {
+        items.map((item) => (
+          <li class="sampler__item">
+            <a href={`/projects/${item.slug}`}>
+              <div class="sampler__image">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width="376"
+                  height="814"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="sampler__title">
+                <span class="title-line">{item.titleLines[0]}</span>
+                <span class="title-line">{item.titleLines[1]}</span>
+              </h3>
+              <p class="sampler__desc">{item.cardSummary}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="sampler__nav">
+    <button type="button" class="sampler__arrow" data-prev aria-label="Previous projects">
+      <svg viewBox="0 0 20 38" width="20" height="38" aria-hidden="true">
+        <path d="M19 1 1 19l18 18" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </button>
+    <button type="button" class="sampler__arrow" data-next aria-label="Next projects">
+      <svg viewBox="0 0 20 38" width="20" height="38" aria-hidden="true">
+        <path d="m1 1 18 18L1 37" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </button>
+  </div>
+</section>

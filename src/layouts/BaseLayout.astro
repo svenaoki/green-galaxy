@@ -1,6 +1,10 @@
 ---
-import "../styles/terminal.css";
+import "../styles/global.css";
 import SEO from "../components/site/SEO.astro";
+import VoronoiBackground from "../components/site/VoronoiBackground.astro";
+import Logo from "../components/site/Logo.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
 
 export interface Props {
   title?: string;
@@ -20,9 +24,23 @@ const faviconHref = `${base}/favicon.svg`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#070503" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link
+      rel="preload"
+      href={`${base}/fonts/Newsreader-Roman.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={`${base}/fonts/DMMono-Regular.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <SEO
       title={title}
       description={description}
@@ -30,8 +48,21 @@ const faviconHref = `${base}/favicon.svg`;
       ogImage={ogImage}
       noIndex={noIndex}
     />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
-    <slot />
+    <VoronoiBackground />
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Logo />
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="enter">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import "../scripts/site";
+    </script>
   </body>
 </html>
