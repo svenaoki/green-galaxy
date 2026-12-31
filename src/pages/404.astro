@@ -1,31 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const homeUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
 ---
 
 <BaseLayout
-  title="No such file or directory"
-  description="This page could not be found. Return to the terminal."
+  title="Page not found"
+  description="This page could not be found."
   noIndex
 >
-  <main class="terminal">
-    <h1 class="sr-only">Page not found</h1>
-    <div class="terminal__scroll">
-      <div class="terminal__inner">
-        <div class="term-line term-line--error">bash: 404: No such file or directory</div>
-        <div class="term-line term-line--muted">
-          The page you requested does not exist in this filesystem.
-        </div>
-        <div class="term-line"></div>
-        <div class="term-line">
-          <span class="term-line__prefix">guest@svenschilke.com:~$ </span>
-          <span class="term-line__text">cd ~</span>
-        </div>
-        <div class="term-line">
-          <a class="term-line__link" href={homeUrl}>Return to the terminal</a>
-        </div>
-      </div>
-    </div>
-  </main>
+  <section class="notfound frame">
+    <p class="label enter">404 — Page not found</p>
+    <h1 class="enter">This page seems to have wandered off.</h1>
+    <p class="notfound__text enter">
+      The address may have changed, or the page no longer exists. Let’s get you back to something useful.
+    </p>
+    <a href="/" class="notfound__back enter">Back to home</a>
+  </section>
 </BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { resume } from "../../data/resume.data";
+import { socialLinks } from "../../data/social-links";
+---
+
+<footer class="site-footer site-footer--field">
+  <div class="frame enter">
+    <div class="site-footer__body">
+      <div class="vector-field site-footer__field" data-vector-field aria-hidden="true"></div>
+      <div class="site-footer__sign">
+        <a href="/" class="site-footer__name"><span>Sven</span> <span>Schilke</span></a>
+        <ul class="site-footer__links">
+          {
+            socialLinks.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="me noopener noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          {resume.email && <li><a href={`mailto:${resume.email}`}>Email</a></li>}
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

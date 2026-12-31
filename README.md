@@ -1,56 +1,50 @@
 # svenschilke.com
 
-An interactive, terminal-style personal site built with [Astro](https://astro.build). The whole site is a single simulated shell: visitors type commands such as `whoami`, `cat cv.md`, and `cd experience` to explore Sven Schilke's intro, CV, and past roles.
+Personal site of Sven Schilke — Data Science Architect, PhD — built with [Astro](https://astro.build). An editorial, monochrome portfolio with hand-drawn illustrations, a vector-field hero, a draggable Voronoi background, and a project sampler.
 
-## Commands
+## Pages
 
-| Command       | Description                                         |
-| :------------ | :-------------------------------------------------- |
-| `help`        | List all commands                                   |
-| `whoami`      | Quick intro                                         |
-| `cat <file>`  | Print a file (`about.md`, `cv.md`, `contact.md`, …) |
-| `ls [dir]`    | List files                                          |
-| `cd <dir>`    | Change directory                                    |
-| `pwd`         | Print working directory                             |
-| `cv`          | Shortcut for `cat cv.md`                            |
-| `experience`  | Overview of past roles                              |
-| `contact`     | Email and LinkedIn                                  |
-| `history`     | Previous commands                                   |
-| `clear`       | Clear the screen                                    |
-| `date`        | Current date and time                               |
-| `echo <text>` | Print text                                          |
+| Route             | Description                                                       |
+| :---------------- | ----------------------------------------------------------------- |
+| `/`               | Hero with animated vector field and selected work (6 projects)    |
+| `/about`          | About, quick facts, experience, education, and toolkit            |
+| `/projects/<slug>` | Case study for each role, with context, contributions, and outcome |
+| `/404`            | Not-found page                                                    |
 
-The shell supports Tab completion, ↑/↓ command history, Ctrl+L to clear, and Ctrl+C to cancel the current line. Easter eggs included.
-
-## 🚀 Project Structure
+## Project structure
 
 ```text
 /
 ├── public/
-│   ├── favicon.svg
-│   └── social/
+│   ├── brand/                   # logo, bullet, diamond, portrait, illustration SVGs
+│   ├── fonts/                   # Newsreader + DM Mono (self-hosted)
+│   ├── social/og-default.svg
+│   ├── work/                    # generated case-study posters (SVG)
+│   └── favicon.svg
 ├── src
-│   ├── components
-│   │   ├── site/SEO.astro
-│   │   └── terminal/Terminal.astro
+│   ├── components/site/         # SEO, Logo, SiteHeader, SiteFooter, Sampler, VectorField, VoronoiBackground
 │   ├── data
 │   │   ├── resume.data.ts       # single source of truth for CV content
-│   │   └── terminal/fs.ts       # virtual filesystem content
+│   │   ├── site.ts              # site metadata
+│   │   └── social-links.ts
 │   ├── layouts/BaseLayout.astro
-│   ├── lib/terminal/            # command registry, path resolution, completion
 │   ├── pages
-│   │   ├── index.astro          # the terminal
+│   │   ├── index.astro
+│   │   ├── about.astro
+│   │   ├── projects/[slug].astro
 │   │   └── 404.astro
-│   ├── scripts/terminal.ts      # browser terminal behavior
-│   └── styles/terminal.css      # amber-on-black theme
+│   ├── scripts
+│   │   ├── noise.ts             # Perlin noise for the vector fields
+│   │   ├── vector-field.ts      # canvas vector-field animation (hero + footer)
+│   │   ├── voronoi-bg.ts        # fixed canvas Voronoi background with drag physics
+│   │   └── site.ts              # footer sizing, logo scroll, page transitions, sampler
+│   └── styles/global.css
 └── package.json
 ```
 
-Update the terminal content in `src/data/terminal/fs.ts` and the CV itself in `src/data/resume.data.ts`. Each experience entry needs a unique `slug`, which becomes its filename under `experience/`.
+All CV content lives in `src/data/resume.data.ts`. Each experience entry needs a unique `slug`, which becomes its route under `/projects/`.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
+## Commands
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |

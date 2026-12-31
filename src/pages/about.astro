@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { resume } from "../data/resume.data";
+
+const { about } = resume;
+const skillGroups = Object.entries(resume.skills);
+---
+
+<BaseLayout
+  title="About"
+  description="About Sven Schilke — Data Science Architect in Zürich with a background in scientific computing, applied geophysics, and machine learning."
+  canonical={Astro.url.pathname}
+>
+  <section class="about__hero frame">
+    <div class="about__intro enter">
+      <h1>{about.heading}</h1>
+      {about.intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <img
+      class="device about__portrait enter"
+      src="/brand/portrait.svg"
+      alt="Hand-drawn illustration of an alpine lake with mountains, a small boat, and pine trees"
+      width="636"
+      height="636"
+      decoding="async"
+    />
+  </section>
+
+  <section class="page__facts frame enter" aria-label="Quick facts">
+    <div class="about-facts">
+      {
+        about.facts.map((fact) => (
+          <div class="about-fact">
+            <p class="fact-label">{fact.label}</p>
+            <p class="fact-value">{fact.value}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="case__body about__body frame">
+    <div class="cs-text prose cs-text--chapter enter">
+      <h2>Experience</h2>
+      <ul class="about-roles">
+        {
+          resume.experience.map((entry) => (
+            <li>
+              <a class="about-role" href={`/projects/${entry.slug}`}>
+                <span class="about-role__period">{entry.period}</span>
+                <span>
+                  <span class="about-role__title">{entry.role}</span>
+                  <span class="about-role__meta">
+                    {entry.company}
+                    {entry.location ? ` · ${entry.location}` : ""}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="cs-text prose cs-text--chapter enter">
+      <h2>Education</h2>
+      <ul class="about-edus">
+        {
+          resume.education.map((edu) => (
+            <li>
+              <div class="about-edu">
+                <span class="about-edu__years">
+                  {edu.startDate} — {edu.endDate}
+                </span>
+                <span>
+                  <span class="about-edu__qual">{edu.qualification}</span>
+                  <span class="about-edu__inst">{edu.institution}</span>
+                </span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="cs-text prose cs-text--chapter enter">
+      <h2>Toolkit</h2>
+      <div class="about-skills">
+        {
+          skillGroups.map(([group, items]) => (
+            <div>
+              <h4>{group}</h4>
+              <ul>
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      {
+        resume.certifications && resume.certifications.length > 0 && (
+          <>
+            <h3>Certifications</h3>
+            <ul>
+              {resume.certifications.map((cert) => (
+                <li>{cert}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      {
+        resume.languages && resume.languages.length > 0 && (
+          <>
+            <h3>Languages</h3>
+            <ul>
+              {resume.languages.map((language) => (
+                <li>{language}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

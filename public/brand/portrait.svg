@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 636">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#222" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="636" height="636" fill="#edf0e8"/>
+  <rect width="636" height="420" fill="url(#dots)"/>
+
+  <!-- sun -->
+  <circle cx="474" cy="162" r="60" fill="#f1dcae" stroke="#222" stroke-width="5"/>
+  <g fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" opacity="0.5">
+    <path d="M446 188c10-26 32-46 58-52"/>
+    <path d="M442 204c12-30 36-52 66-58"/>
+    <path d="M448 170c14-22 32-38 54-44"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M124 126c7-8 15-8 22 0 7-8 15-8 22 0"/>
+    <path d="M182 96c5-6 11-6 16 0 5-6 11-6 16 0"/>
+  </g>
+
+  <!-- far left peak -->
+  <path d="M-40 480 92 300 236 480Z" fill="#dbe5d6" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M92 300 236 480H146Z" fill="#cbdac4"/>
+  <path d="M92 300 236 480" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" opacity="0.5">
+    <path d="M136 356l38 48"/>
+    <path d="M126 390l34 42"/>
+    <path d="M118 424l28 34"/>
+  </g>
+
+  <!-- far right peak -->
+  <path d="M412 480 542 316 690 480Z" fill="#dbe5d6" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M542 316 690 480H596Z" fill="#cbdac4"/>
+  <path d="M542 316 690 480" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" opacity="0.5">
+    <path d="M574 376l40 48"/>
+    <path d="M582 408l38 42"/>
+    <path d="M590 442l28 32"/>
+  </g>
+
+  <!-- main mountain -->
+  <path d="M286 164 556 474H16Z" fill="#c6d5c0" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M286 164 556 474H354Z" fill="#b1c5ab"/>
+  <path d="M16 474 286 164 556 474M354 474H556" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" opacity="0.5">
+    <path d="M356 238l78 84"/>
+    <path d="M384 220l86 92"/>
+    <path d="M404 260l96 98"/>
+    <path d="M368 302l86 92"/>
+    <path d="M424 346l94 100"/>
+    <path d="M398 396l68 74"/>
+    <path d="M466 398l68 74"/>
+  </g>
+
+  <!-- snow cap -->
+  <path d="M286 164 344 224 318 210 300 240 282 208 240 230Z" fill="#f7f4ec" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- lake -->
+  <path d="M0 474H636V636H0Z" fill="#d7e3df"/>
+  <path d="M286 474 174 578H398Z" fill="#c2d3cc" opacity="0.5"/>
+
+  <!-- lake waves -->
+  <g fill="none" stroke="#222" stroke-width="4" stroke-linecap="round">
+    <path d="M56 510c10-6 20-6 30 0s20 6 30 0"/>
+    <path d="M418 502c10-6 20-6 30 0s20 6 30 0 20 6 30 0"/>
+    <path d="M232 540c10-6 20-6 30 0s20 6 30 0 20 6 30 0"/>
+    <path d="M96 568c10-6 20-6 30 0s20 6 30 0"/>
+    <path d="M434 578c10-6 20-6 30 0s20 6 30 0"/>
+    <path d="M262 602c10-6 20-6 30 0s20 6 30 0"/>
+  </g>
+
+  <!-- shoreline -->
+  <path d="M0 474H636" stroke="#222" stroke-width="5"/>
+
+  <!-- pines left -->
+  <path d="M74 336 106 388H90l30 50h-16l30 36H14l30-36H28l30-50H42Z" fill="#adc4a5" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M146 388 170 428h-13l23 34h-12l22 12H102l22-12h-12l23-34h-13Z" fill="#b9cdb1" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- pines right -->
+  <path d="M566 366 594 412h-14l28 40h-14l26 22H512l26-22h-14l28-40h-14Z" fill="#adc4a5" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- grass tufts -->
+  <g fill="none" stroke="#222" stroke-width="4" stroke-linecap="round">
+    <path d="M198 474c2-10 6-14 12-18M208 474c0-8 2-12 6-18"/>
+    <path d="M624 474c-2-8-6-12-10-14"/>
+  </g>
+</svg>

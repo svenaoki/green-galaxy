@@ -1,5 +1,6 @@
 ---
 import { site } from "../../data/site";
+import { resume } from "../../data/resume.data";
 
 export interface Props {
   title?: string;
@@ -11,7 +12,7 @@ export interface Props {
 
 const { title, description, canonical, ogImage, noIndex = false } = Astro.props;
 
-const pageTitle = title ? `${title} — ${site.name}` : site.name;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.title}`;
 const pageDescription = description || site.description;
 const canonicalUrl = new URL(canonical || Astro.url.pathname, site.url);
 const pageCanonical = canonicalUrl.toString();
@@ -20,8 +21,16 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  jobTitle: site.title,
   url: site.url,
   email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Zürich",
+    addressCountry: "CH",
+  },
+  sameAs: ["https://www.linkedin.com/in/sven-schilke-phd/"],
+  knowsAbout: Object.values(resume.skills).flat(),
 };
 ---
 
@@ -30,6 +39,8 @@ const personSchema = {
 <link rel="canonical" href={pageCanonical} />
 
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:url" content={pageCanonical} />
